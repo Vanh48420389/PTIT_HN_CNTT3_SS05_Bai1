@@ -6,7 +6,7 @@
 
 ---
 
-## 📌 Khung làm bài của sinh viên
+##  Khung làm bài của sinh viên
 
 ### 1. Phương án lựa chọn:
 > **Đáp án: Phương án B (Mô tả chi tiết và tường minh)**
@@ -37,7 +37,7 @@ Phương án B là phương án **tối ưu và chuẩn mực nhất** khi tích
 
 ### 3. Phân tích các phương án loại trừ:
 
-#### ❌ Nhược điểm & Rủi ro của Phương án A (Mô tả tối giản):
+####  Nhược điểm & Rủi ro của Phương án A (Mô tả tối giản):
 - **Ngữ cảnh quá nghèo nàn (Insufficient Context):**
   - Mô tả như *"Check phòng trống khách sạn"* hay *"Tính toán giá tiền phòng"* quá ngắn gọn, thiếu thông tin về tham số đầu vào.
 - **Rủi ro sai lệch tham số (Parameter Hallucination):**
@@ -45,7 +45,7 @@ Phương án B là phương án **tối ưu và chuẩn mực nhất** khi tích
 - **Dễ nhầm lẫn luồng gọi Tool (Tool Ambiguity):**
   - Khi người dùng hỏi *"Phòng Deluxe giá bao nhiêu một ngày?"*, LLM có thể bị phân vân giữa việc gọi `getRoomAvailability` (để xem giá theo ngày) và `calculateTotalPrice` (tính tiền phòng), dẫn đến việc kích hoạt sai công cụ hoặc yêu cầu thiếu tham số.
 
-#### ❌ Nhược điểm & Rủi ro của Phương án C (Mô tả kỹ thuật nội bộ):
+####  Nhược điểm & Rủi ro của Phương án C (Mô tả kỹ thuật nội bộ):
 - **Rò rỉ chi tiết cài đặt và sai đối tượng tiếp nhận (Implementation Leakage):**
   - Mô tả nhắc đến `BookingService`, `MySQL DB`, `JPA`, `bảng room_status`, kiểu dữ liệu `double`, `tích của đơn giá phòng...`. Đây là các chi tiết kỹ thuật nội bộ tầng backend.
   - LLM cần hiểu **nghiệp vụ (What to do)** thay vì **cách thức backend xử lý bên dưới (How it is implemented)**. LLM không có quyền truy cập trực tiếp MySQL DB hay class Java để các thông tin này có ý nghĩa.
@@ -57,5 +57,5 @@ Phương án B là phương án **tối ưu và chuẩn mực nhất** khi tích
 
 ---
 
-## 🎯 Kết luận
+##  Kết luận
 Trong Spring AI (cũng như Function Calling của OpenAI/Gemini/Ollama), **Description chính là System Prompt thu nhỏ dành riêng cho Tool**. Do đó, **Phương án B** đáp ứng trọn vẹn tiêu chuẩn: **Rõ ràng về nghiệp vụ - Tường minh về tham số - Chặt chẽ về thứ tự thực thi**.
